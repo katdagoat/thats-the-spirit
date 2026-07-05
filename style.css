@@ -1,0 +1,226 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+}
+
+body {
+    min-height: 140vh;
+    margin: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    background-color: #000;
+    color: #fff;
+}
+
+.container {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: visible;
+    background: transparent;
+}
+    
+
+.bottom,
+.top {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+}
+
+.bottom {
+    z-index: 1;
+}
+
+.top {
+    z-index: 2;
+    -webkit-mask-image: radial-gradient(circle 150px at 50% 50%, black 40%, transparent 70%);
+    mask-image: radial-gradient(circle 150px at 50% 50%, black 40%, transparent 70%);
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    filter: url(#waterDistort);
+    
+}.tracklist-container {
+    position: relative;
+    display: inline-block;
+    width: 100%;
+    line-height: 0;
+}
+
+.tracklist-container img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.image-section,
+.tracklist-section {
+    margin: 0;
+    padding: 0;
+    line-height: 0;
+}
+
+.image-section {
+    margin-top: -2px;
+}
+
+.tracklist-section {
+    position: relative;
+    margin-top: -2px;
+}
+
+.content-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0;
+    padding: 0;
+}
+
+.track-btn {
+    position: absolute;
+    background: transparent;
+    border: 0;
+    padding: 0;
+    margin: 0;
+    cursor: pointer;
+    width: 320px;
+    height: 150px;
+    z-index: 9998;
+    opacity: 0;
+    appearance: none;
+    -webkit-appearance: none;
+    outline: none;
+    box-shadow: none;
+    pointer-events: auto;
+}
+
+.btn1 {
+    top: 26%;
+    left: 38%;
+}
+
+.btn2 {
+    top: 51%;
+    left: 38%;
+}
+
+.btn3 {
+    top: 75%;
+    left: 38%;
+}
+
+.track-links {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: transparent;
+}
+
+.track-link-btn {
+    position: absolute;
+    top: var(--link-top, 0px);
+    left: var(--link-left, 0px);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 96px;
+    padding: 10px 14px;
+    border: 0;
+    border-radius: 999px;
+    color: transparent;
+    background: transparent;
+    text-decoration: none;
+    font-size: 14px;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 10001;
+    transition: opacity 0.2s ease;
+    transform: translate(0, 0);
+}
+
+.track-link-btn.is-visible {
+    opacity: 0;
+    pointer-events: auto;
+    color: #fff;
+    border: 1px solid #fff;
+    background: rgba(255,255,255,0.08);
+}
+
+.track-link-btn.is-visible:hover {
+    background: #fff;
+    color: #000;
+}
+
+.tracklist-section:first-of-type .track-link-btn,
+.tracklist-section:first-of-type .track-link-btn.is-visible {
+    opacity: 0;
+    pointer-events: auto;
+    color: #000000;
+    border: 1px solid #000000;
+    background: rgba(255,255,255,0.08);
+}
+
+.tracklist-section + .tracklist-section .track-link-btn {
+    opacity: 1;
+    pointer-events: none;
+}
+
+.tracklist-section + .tracklist-section .track-link-btn.is-visible {
+    opacity: 0;
+    pointer-events: auto;
+    color: #000000;
+    border: 1px solid #000000;
+    background: rgba(255,255,255,0.08);
+}
+
+.tracklist-section + .tracklist-section {
+    transform: translateY(-80px);
+}
+
+.tracklist-section + .tracklist-section .track-btn {
+    transform: translateY(-20px);
+}
+
+.tracklist-section.third-section,
+.tracklist-section:nth-of-type(5) {
+    transform: translateY(-140px);
+}
+
+/* First section links */
+.link-1 { --link-top: 247px; --link-left: 34%; }
+.link-2 { --link-top: 247px; --link-left: 55%; }
+.link-3 { --link-top: 328px; --link-left: 33%; }
+.link-4 { --link-top: 328px; --link-left: 55%; }
+.link-5 { --link-top: 423px; --link-left: 34%; }
+.link-6 { --link-top: 423px; --link-left: 55%; }
+
+/* Later section links */
+.link-7 { --link-top: 180px; --link-left: 33%; }
+.link-8 { --link-top: 180px; --link-left: 55%; }
+.link-9 { --link-top: 300px; --link-left: 33%; }
+.link-10 { --link-top: 300px; --link-left: 55%; }
+.link-11 { --link-top: 450px; --link-left: 35%; }
+.link-12 { --link-top: 450px; --link-left: 55%; }
+
+.link-13 { --link-top: 200px; --link-left: 33%; }
+.link-14 { --link-top: 200px; --link-left: 55%; }
+.link-15 { --link-top: 310px; --link-left: 33%; }
+.link-16 { --link-top: 310px; --link-left: 55%; }
+.link-17 { --link-top: 450px; --link-left: 35%; }
+.link-18 { --link-top: 450px; --link-left: 55%; }
+
+.link-19 { --link-top: 200px; --link-left: 33%; }
+.link-20 { --link-top: 200px; --link-left: 55%; }
+.link-21 { --link-top: 353px; --link-left: 35%; }
+.link-22 { --link-top: 353px; --link-left: 55%; }
